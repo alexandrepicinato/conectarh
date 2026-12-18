@@ -1,0 +1,69 @@
+/* Gestrix 4.4.88 · Cronograma › Análise com IA (menu, relatório e propostas) */
+.gx-ia-wrap{display:inline-flex}
+.gx-ia-btn .mdi{color:#f85d16}
+.gx-ia-menu{position:fixed;z-index:9999;width:320px;background:var(--surface,#fff);color:var(--text,#1d2433);border:1px solid var(--line,#dfe3ea);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px}
+.gx-ia-menu-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#6b7280);padding:6px 8px}
+.gx-ia-menu button{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;width:100%;border:0;background:none;color:inherit;text-align:left;padding:8px;border-radius:8px;cursor:pointer;font:inherit}
+.gx-ia-menu button:hover{background:rgba(248,93,22,.08)}
+.gx-ia-menu .mdi{font-size:20px;color:#f85d16;line-height:1.2}
+.gx-ia-menu small{display:block;color:var(--muted,#6b7280);font-size:12px;line-height:1.35}
+.gx-ia-menu button>span{flex:1;min-width:0}
+.gx-ia-menu [data-gx-ia-tipo=historico]{border-top:1px solid var(--line,#eceff3);border-radius:0 0 8px 8px;margin-top:4px;padding-top:10px}
+.gx-ia-prop th:first-child:has(input),.gx-ia-prop td:first-child:has(input){width:34px;min-width:0;padding-left:4px;padding-right:4px;text-align:center}
+.gx-ia-prop input[type=checkbox],#gx-ia-todas{width:16px!important;min-width:0!important;height:16px;margin:0;padding:0}
+.gx-ia-campo{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:10px 0 4px;max-width:240px}
+.gx-ia-dialog{width:min(980px,96vw)}
+.gx-ia-rel h3{font-size:14px;margin:16px 0 6px}
+.gx-ia-kpis{display:flex;flex-wrap:wrap;gap:8px}
+.gx-ia-kpis div{border:1px solid var(--line,#dfe3ea);border-radius:8px;padding:6px 10px;min-width:120px}
+.gx-ia-kpis span{display:block;font-size:11px;color:var(--muted,#6b7280)}
+.gx-ia-cam li{margin:4px 0}
+.gx-ia-cam small{color:var(--muted,#6b7280)}
+.gx-ia-achado{border-left:4px solid #9ca3af;padding:4px 10px;margin:6px 0;background:rgba(0,0,0,.02);border-radius:4px}
+.gx-ia-achado.alto{border-color:#dc2626}
+.gx-ia-achado.medio{border-color:#f59e0b}
+.gx-ia-achado.baixo{border-color:#10b981}
+.gx-ia-achado p{margin:2px 0}
+.gx-ia-achado small{color:var(--muted,#6b7280)}
+.gx-ia-prop{width:100%;border-collapse:collapse;font-size:12.5px}
+.gx-ia-prop th,.gx-ia-prop td{border-bottom:1px solid var(--line,#e5e7eb);padding:6px;text-align:left;vertical-align:top}
+.gx-ia-rodape{color:var(--muted,#6b7280);font-size:11.5px;margin-top:14px}
+.note.warn{border-color:#f59e0b;background:rgba(245,158,11,.1)}
+
+/* 4.4.98 · Criar cronograma com IA */
+.gx-ia-campo:has(textarea){max-width:none}
+.gx-ia-campo textarea{width:100%;box-sizing:border-box;min-height:150px;resize:vertical;font:inherit;font-weight:400;line-height:1.45;padding:8px;border:1px solid var(--line,#d0d5dd);border-radius:6px;background:var(--panel,#fff);color:inherit}
+.gx-ia-linha{display:flex;flex-wrap:wrap;gap:0 16px}
+.gx-ia-linha .gx-ia-campo{flex:1 1 180px}
+.gx-ia-linha select,.gx-ia-linha input{font:inherit;font-weight:400}
+.gx-ia-menu .gx-ia-menu-h+button{margin-bottom:2px}
+.gx-ia-grupo{margin:6px 0;border:1px solid var(--line,#e4e7ec);border-radius:8px;padding:4px 8px}
+.gx-ia-grupo>summary{cursor:pointer;padding:4px 0}
+.gx-ia-grupo>summary small{color:var(--muted,#667085);font-weight:400;margin-left:6px}
+.gx-ia-plano td:first-child{color:var(--muted,#667085);white-space:nowrap}
+.gx-ia-plano td:nth-child(4),.gx-ia-plano td:nth-child(5),.gx-ia-plano td:nth-child(6){white-space:nowrap}
+.gx-ia-rel .tag.ok{background:#dcfce7;color:#166534}
+.gx-ia-rel .tag.warn{background:#fef3c7;color:#92400e}
+html[data-theme="dark"] .gx-ia-rel .tag.ok{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .gx-ia-rel .tag.warn{background:#78350f;color:#fde68a}
+html[data-theme="dark"] .gx-ia-campo textarea{background:#111827;border-color:#374151;color:#e5e7eb}
+@media(max-width:700px){.gx-ia-plano{font-size:12px}.gx-ia-plano td:nth-child(5),.gx-ia-plano th:nth-child(5){display:none}}
+.gx-ia-grupo{overflow-x:auto}
+.gx-ia-plano{table-layout:auto}
+.gx-ia-plano th,.gx-ia-plano td{min-width:0!important;width:auto}
+.gx-ia-plano th:first-child,.gx-ia-plano td:first-child{width:40px}
+.gx-ia-check{display:flex;gap:8px;align-items:flex-start;margin:10px 0 2px;font-weight:400;line-height:1.4}
+.gx-ia-check input{width:16px;height:16px;margin-top:2px;flex:none}
+.dialog-body .note.ok{background:#ecfdf3;border-color:#abefc6;color:#05603a}
+html[data-theme="dark"] .dialog-body .note.ok{background:#053321;border-color:#085d3a;color:#a6f4c5}
+
+/* 4.4.113 · Replanejamento no prazo: plano de entrega (dependências, plano de ação, recursos, decisões) */
+.gx-ia-decisoes li{margin:3px 0;font-weight:600}
+.gx-ia-ajustes{margin-top:10px;color:var(--muted,#6b7280);font-size:12px}
+.gx-ia-ajustes summary{cursor:pointer}
+.gx-ia-ajustes ul{margin:4px 0 0}
+.gx-ia-prop td .tag{white-space:nowrap}
+.gx-ia-prop td>div{font-size:12px;color:var(--muted,#6b7280);margin-top:2px}
+.gx-ia-selall{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:14px 0 2px}
+.gx-ia-selall label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.gx-ia-selall small{color:var(--muted,#6b7280)}

@@ -1,0 +1,17 @@
+<?php
+// Trecho para colar dentro do array de api/config.php (junto de 'db' => [...]).
+// Sem esta chave, o Encaixa usa a pasta "storage" ao lado do index.html.
+'storage' => [
+    'driver' => 'local',                 // 'local' (pasta) ou 's3'
+    'path'   => '',                      // opcional: caminho absoluto FORA do public_html, ex. '/home/usuario/encaixa-storage'
+    // 'secret' => '...64 caracteres...', // opcional: chave dos links assinados (senão é criada em storage/.chave)
+    's3' => [
+        'bucket'     => 'encaixa-imagens',
+        'region'     => 'sa-east-1',
+        'key'        => 'AKIA...',
+        'secret'     => '...',
+        // 'endpoint'   => 'https://<conta>.r2.cloudflarestorage.com', // R2, Wasabi, MinIO (sem isto: AWS)
+        // 'path_style' => true,             // MinIO e alguns compatíveis
+        // 'cdn'        => 'https://img.seudominio.com', 'publico' => true,  // só com CDN pública
+    ],
+],

@@ -1,0 +1,129 @@
+{
+  "billing": {
+    "cobranca": true,
+    "formas": {
+      "mensalidade": true,
+      "creditos": true,
+      "avulso": true
+    },
+    "meios": {
+      "pix": true,
+      "credito": true,
+      "debito": true,
+      "boleto": false
+    },
+    "parcelas": 1,
+    "diasPlano": 30,
+    "creditosIniciais": 0,
+    "servicos": {
+      "contato": {
+        "nm": "Desbloqueio de contato (candidato ↔ empresa)",
+        "ativo": true,
+        "gratis": false,
+        "formas": {
+          "mensalidade": true,
+          "creditos": true,
+          "avulso": true
+        },
+        "preco": 15,
+        "creditos": 1
+      },
+      "garantia": {
+        "nm": "Garantia anti-no-show (por vaga)",
+        "ativo": true,
+        "gratis": false,
+        "formas": {
+          "mensalidade": true,
+          "creditos": true,
+          "avulso": true
+        },
+        "preco": 49,
+        "creditos": 5
+      },
+      "urgente": {
+        "nm": "Destaque de vaga urgente",
+        "ativo": true,
+        "gratis": false,
+        "formas": {
+          "mensalidade": true,
+          "creditos": true,
+          "avulso": true
+        },
+        "preco": 19,
+        "creditos": 2
+      }
+    },
+    "planos": [
+      {
+        "id": "pro",
+        "nm": "Profissional",
+        "preco": 199,
+        "contatos": 30,
+        "garantia": true,
+        "urgente": false,
+        "ativo": true,
+        "destaque": true,
+        "desc": "Para quem contrata todo mês",
+        "itens": [
+          "Suporte prioritário"
+        ]
+      },
+      {
+        "id": "obra",
+        "nm": "Obra",
+        "preco": 499,
+        "contatos": -1,
+        "garantia": true,
+        "urgente": true,
+        "ativo": true,
+        "destaque": false,
+        "desc": "Para obra e operação em ritmo pesado",
+        "itens": [
+          "Conta assistida"
+        ]
+      }
+    ],
+    "pacotes": [
+      {
+        "id": "p10",
+        "nm": "10 créditos",
+        "creditos": 10,
+        "bonus": 0,
+        "preco": 120,
+        "ativo": true
+      },
+      {
+        "id": "p30",
+        "nm": "30 créditos",
+        "creditos": 30,
+        "bonus": 5,
+        "preco": 330,
+        "ativo": true
+      }
+    ],
+    "workerCredits": {
+      "ativo": true,
+      "custo": 1,
+      "iniciais": 0
+    }
+  },
+  "notif": {
+    "vapid": "",
+    "sistema": true,
+    "canais": {
+      "push": true,
+      "whatsapp": false,
+      "email": false
+    },
+    "whatsappEventos": [
+      "contato.liberado",
+      "mensagem.enviada",
+      "contratacao.realizada"
+    ],
+    "emailEventos": [
+      "pedido.confirmado",
+      "contato.liberado"
+    ],
+    "raioKm": 100
+  }
+}

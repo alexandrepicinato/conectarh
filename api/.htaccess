@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "^(config\.php|schema\.sql|defaults\.json|cidades\.json|install\.lock)$">
+  Require all denied
+</FilesMatch>
+# repassa o cabeçalho Authorization em hospedagens Apache/LiteSpeed
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

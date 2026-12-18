@@ -1,0 +1,11 @@
+PRAZOBRA SAAS 2.0.5 — ATIVIDADES LIVRES E CRONOGRAMA CONTÍNUO
+Leia PrazObra-SaaS-v2.0.5-Manual.md.
+
+Faça backup dos arquivos, banco e anexos/chave privada. Extraia todo o conteúdo da atualização na pasta existente, incluindo index.html, assets, PHP e .htaccess. Preserve api/config.php e api/config.local.php. Use Ctrl+F5 e confira v2.0.5 no cronograma.
+
+ATENÇÃO À ESTRUTURA DO BANCO: a primeira leitura autenticada dos dados adiciona atividades.nome e permite pacote_id nulo, automaticamente e de forma idempotente. A conexão do app precisa ter permissão ALTER. Não rode novamente o instalador se já usa o SaaS 2.0.x.
+
+Ao abrir, hoje fica no centro. Todas as atividades ficam disponíveis na rolagem, sem Carregar mais. Barras com nomes, cartão ao passar o mouse, cabeçalho mês/semana/dia. Digite o nome livremente; pacotes aparecem como sugestões opcionais. Menu lateral recolhível e gestos/atalhos mantidos.
+
+PLANORA 1.1.3: siga a migração SaaS no manual.
+INSTALAÇÃO NOVA: configure banco/install_key em api/config.php e execute instalar.php.

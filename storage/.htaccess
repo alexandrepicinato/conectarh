@@ -1,0 +1,6 @@
+# Encaixa: sem acesso direto. As imagens saem por api/img.php com link assinado.
+Require all denied
+Options -Indexes
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>

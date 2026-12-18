@@ -1,0 +1,32 @@
+<?php
+// Tabelas e colunas que o CRUD genérico pode gravar (lista fechada).
+// 'pk' => chave primária, 'cols' => colunas graváveis, 'projeto' => coluna de escopo do projeto (se houver).
+return [
+  'secoes' => ['pk' => 'id', 'cols' => ['nome', 'posicao']],
+  'projetos' => ['pk' => 'id', 'cols' => ['secao_id', 'nome', 'descricao', 'etapa', 'tipo_cronograma', 'tipologia', 'categoria', 'area_total', 'endereco', 'latitude', 'longitude', 'imagem_url', 'linhas_por_lote', 'inicio', 'fim', 'tipo_entrega', 'data_entrega', 'arquivado_em', 'criado_em']],
+  'grupos_lotes' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'posicao', 'linhas_por_lote', 'cor']],
+  'lotes' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'grupo_id', 'nome', 'posicao', 'area', 'tag']],
+  'pacotes' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'cor', 'posicao', 'unidade', 'servicos_json', 'dependencias_servicos_json']],
+  'atividades' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'lote_id', 'pacote_id', 'nome', 'linha', 'inicio', 'fim', 'duracao', 'perc_realizado', 'perc_previsto', 'perc_base', 'base_inicio', 'base_fim', 'base_duracao', 'real_inicio', 'real_fim', 'real_duracao', 'parte', 'partes_json', 'quantidade_total', 'quantidade_realizada', 'unidade', 'peso_orcamento', 'responsavel_id', 'bloqueada', 'observacao']],
+  'dependencias' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'atividade_id', 'predecessora_id', 'atributo_precedencia', 'atributo_base', 'operacao', 'atraso']],
+  'calendarios' => ['pk' => 'projeto_id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'inicio_mes', 'inicio_ano', 'fim_mes', 'fim_ano', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom', 'feriados_json', 'dias_uteis_extras_json'], 'pk_manual' => true],
+  'medicoes' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'data', 'avanco_realizado', 'avanco_previsto', 'avanco_base', 'criado_por', 'criado_em']],
+  'datas_marco' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'data', 'cor', 'atividade_id', 'visivel', 'da_incorporacao']],
+  'versoes' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'tipo', 'nome', 'descricao', 'ativa', 'criado_por', 'criado_em', 'snapshot']],
+  'metas' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'mes', 'meta_perc']],
+  'recursos' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'unidade']],
+  'equipe_basica' => ['pk' => 'id', 'cols' => ['pacote_id', 'recurso_id', 'quantidade']],
+  'responsaveis' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'empresa', 'usuario_id']],
+  'macrofluxos' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'metodo', 'etapas_json', 'criado_em']],
+  'tarefas_semanais' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'semana_inicio', 'atividade_id', 'nome', 'lote_id', 'responsaveis_json', 'inicio', 'fim', 'previsto_semana', 'realizado_semana', 'concluida', 'motivo_atraso', 'observacao']],
+  'planos_acao' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'semana_inicio', 'texto', 'atualizado_em']],
+  'etiquetas' => ['pk' => 'id', 'cols' => ['nome', 'cor']],
+  'orcamento_categorias' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'nome', 'tipo', 'principal']],
+  'orcamentos' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'categoria_id', 'nome', 'origem_erp', 'criado_em']],
+  'orcamento_itens' => ['pk' => 'id', 'cols' => ['orcamento_id', 'codigo', 'descricao', 'nivel', 'tipo_grupo', 'material', 'mao_obra', 'total', 'nivel_peso', 'vinculos_json', 'atualizado_em']],
+  'contratos' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'numero', 'fornecedor', 'objeto', 'pacote_id', 'valor', 'medido', 'inicio', 'fim', 'status']],
+  'custos_reais' => ['pk' => 'id', 'projeto' => 'projeto_id', 'cols' => ['projeto_id', 'mes', 'pacote_id', 'descricao', 'valor']],
+  'notificacoes' => ['pk' => 'id', 'cols' => ['usuario_id', 'projeto_id', 'modulo', 'texto', 'lida', 'criado_em']],
+  'ideias' => ['pk' => 'id', 'cols' => ['titulo', 'descricao', 'votos', 'autor_id', 'criado_em']],
+  'configuracoes' => ['pk' => 'chave', 'cols' => ['chave', 'valor'], 'pk_manual' => true],
+];

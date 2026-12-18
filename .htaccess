@@ -1,0 +1,51 @@
+# Planora - configuração Apache (hospedagem compartilhada)
+Options -Indexes
+DirectoryIndex index.html
+
+# A API e os arquivos reais nunca devem cair em fallback de página HTML.
+<IfModule mod_negotiation.c>
+  Options -MultiViews
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?:planora-api\.php|verificar-api\.php|instalar\.php|atualizar-saas\.php|retorno-pagamento\.php)$ - [END]
+  RewriteRule ^api(?:/|$) - [END]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [END]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Arquivos de configuração e SQL nunca são servidos diretamente
+<FilesMatch "\.(sql|md|json|log|ini|bak|zip|env)$">
+  Require all denied
+</FilesMatch>
+
+# Cache dos arquivos estáticos gerados (nomes com hash)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# A entrada sempre deve buscar a versão atual dos bundles.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|instalar\.php|atualizar-saas\.php|retorno-pagamento\.php)$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# PrazObra 2.0.2: a entrada deve revalidar, inclusive no domínio raiz.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|index-v(?:200|201|202|203|204)\.(?:js|css))$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+</IfModule>

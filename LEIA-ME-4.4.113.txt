@@ -1,0 +1,13 @@
+Gestrix 4.4.113 — Replanejamento por IA que entrega no prazo + SQL da Incorporadora (diagnóstico, migração, desfazer)
+
+ATUALIZAÇÃO (sobre a 4.4.112):
+1. Backup do banco (phpMyAdmin › Exportar).
+2. Extraia este ZIP dentro do public_html, substituindo os arquivos.
+3. Se a migração da Incorporadora ainda NÃO foi feita no servidor:
+   a) phpMyAdmin › SQL › cole e execute database/08a_incorporadora_diagnostico.sql (só lê; tudo "ok", nenhuma "TRAVA");
+   b) phpMyAdmin › SQL › cole e execute database/08_incorporadora_para_obra.sql;
+   c) confira a última linha: "MIGRAÇÃO CONCLUÍDA" e demandas_na_obra = demandas_incorporadora.
+   Se já foi feita, o 08 não faz nada de novo (avisa "NADA FEITO: a migração já tinha sido executada").
+4. Ctrl+F5.
+
+Detalhes: ATUALIZACAO-4.4.113-IA-PRAZO-SQL-INCORPORADORA.md
